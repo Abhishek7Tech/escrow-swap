@@ -11,8 +11,14 @@ declare_id!("JVt9MCfQc9EpavXPjRB4U9mJrAMv9M8qegyRpsDxPPo");
 pub mod swap {
     use super::*;
 
-    pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
-        msg!("Greetings from: {:?}", ctx.program_id);
+    pub fn make_offer(
+        ctx: Context<MakeOffer>,
+        id: u64,
+        offered_amount: u64,
+        exchange_amount: u64,
+    ) -> Result<()> {
+        send_offer_tokens_to_vault(&ctx, offered_amount)?;
+        save_offer(ctx, id, exchange_amount)?;
         Ok(())
     }
 }

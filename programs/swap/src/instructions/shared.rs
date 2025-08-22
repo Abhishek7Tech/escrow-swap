@@ -8,7 +8,7 @@ pub fn transfer_tokens<'info>(
     to: &InterfaceAccount<'info, TokenAccount>,
     amount: &u64,
     mint: &InterfaceAccount<'info, Mint>,
-    authority: Signer<'info>,
+    authority: &Signer<'info>,
     token_program: &Interface<'info, TokenInterface>,
 ) -> Result<()> {
     let transfer_accounts_options = TransferChecked {
@@ -19,6 +19,5 @@ pub fn transfer_tokens<'info>(
     };
 
     let cpi_context = CpiContext::new(token_program.to_account_info(), transfer_accounts_options);
-    transfer_checked(cpi_context, *amount, mint.decimals)?;
-    Ok(())
+    transfer_checked(cpi_context, *amount, mint.decimals)
 }
