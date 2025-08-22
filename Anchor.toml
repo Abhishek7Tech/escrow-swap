@@ -6,7 +6,7 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-swap = "JVt9MCfQc9EpavXPjRB4U9mJrAMv9M8qegyRpsDxPPo"
+swap = "EaZN1uidRe1PbW4vDf5Ad1TnfmFTH6ysjpkXkUq4KxFX"
 
 [registry]
 url = "https://api.apr.dev"

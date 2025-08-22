@@ -1,6 +1,8 @@
 use anchor_lang::prelude::*;
-use anchor_spl::associated_token::AssociatedToken;
-use anchor_spl::token_interface::{Mint, TokenAccount, TokenInterface};
+use anchor_spl::{
+    associated_token::AssociatedToken,
+    token_interface::{Mint, TokenAccount, TokenInterface},
+};
 
 use crate::offer::*;
 use crate::{constants::*, transfer_tokens};
@@ -21,10 +23,10 @@ pub struct MakeOffer<'info> {
     pub maker_token_account_a: InterfaceAccount<'info, TokenAccount>,
 
     #[account(init, payer = maker, space = ANCHOR_DISCRIMINATOR + Offer::INIT_SPACE, seeds = [b"offer", maker.key().as_ref(), id.to_le_bytes().as_ref()], bump)]
-    pub offer: Account<'info, Offer>,
+     offer: Account<'info, Offer>,
 
     #[account(init, payer = maker, associated_token::mint = token_mint_a, associated_token::authority = offer, associated_token::token_program = token_program)]
-    pub vault: InterfaceAccount<'info, TokenAccount>,
+     vault: InterfaceAccount<'info, TokenAccount>,
 
     pub token_program: Interface<'info, TokenInterface>,
     pub system_program: Program<'info, System>,
@@ -47,7 +49,7 @@ pub fn save_offer(ctx: Context<MakeOffer>, id: u64, exchange_amount: u64) -> Res
         id,
         maker: ctx.accounts.maker.key(),
         token_mint_a: ctx.accounts.token_mint_a.key(),
-        token_min_b: ctx.accounts.token_mint_b.key(),
+        token_mint_b: ctx.accounts.token_mint_b.key(),
         token_b_wanted_amount: exchange_amount,
         bump: ctx.bumps.offer,
     });

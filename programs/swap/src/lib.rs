@@ -5,7 +5,7 @@ pub mod state;
 
 pub use instructions::*;
 pub use state::*;
-declare_id!("JVt9MCfQc9EpavXPjRB4U9mJrAMv9M8qegyRpsDxPPo");
+declare_id!("EaZN1uidRe1PbW4vDf5Ad1TnfmFTH6ysjpkXkUq4KxFX");
 
 #[program]
 pub mod swap {
@@ -21,7 +21,11 @@ pub mod swap {
         save_offer(ctx, id, exchange_amount)?;
         Ok(())
     }
+
+    pub fn take_offer(ctx: Context<TakeOffer>) -> Result<()> {
+        send_tokens_to_maker(&ctx)?;
+        withdraw_and_close_vault(ctx)?;
+        Ok(())
+    }
 }
 
-#[derive(Accounts)]
-pub struct Initialize {}
